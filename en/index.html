@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* every visit opens at the top: forget the last scroll position and any #section left in the link */
+history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+</script>
+<title>Mohamed Hossam — Video Editor &amp; AI Creator</title>
+<meta name="description" content="Mohamed Hossam, video editor and AI creator in Cairo. Reels, ads, podcasts and content for the Saudi market.">
+<link rel="canonical" href="https://mohossam93.github.io/en/">
+<link rel="alternate" hreflang="ar" href="https://mohossam93.github.io/">
+<link rel="alternate" hreflang="en" href="https://mohossam93.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mohamed Hossam — Video Editor &amp; AI Creator">
+<meta property="og:description" content="Reels, ads, podcasts and content for the Saudi market.">
+<meta property="og:url" content="https://mohossam93.github.io/en/">
+<meta property="og:image" content="https://mohossam93.github.io/assets/video/re-la-vista.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=4">
+</head>
+<body>
+
+<!-- ============ INTRO SLATE ============ -->
+<div class="slate" id="slate" aria-hidden="true">
+  <div class="slate-board">
+    <div class="slate-clap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="slate-body">
+      <div class="slate-row mono"><span>PROD.</span><b>MO HOSSAM — PORTFOLIO</b></div>
+      <div class="slate-grid mono">
+        <div><span>SCENE</span><b>01</b></div>
+        <div><span>TAKE</span><b>01</b></div>
+        <div><span>ROLL</span><b>A001</b></div>
+      </div>
+      <div class="slate-row mono"><span>TC</span><b id="slateTc">00:00:00:00</b></div>
+    </div>
+    <div class="slate-gate">
+      <button class="btn" id="slateGo" type="button"><span class="play-ico"></span>Enter the site</button>
+      <button class="slate-mute" id="slateMute" type="button">Enter without sound</button>
+    </div>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ SIDE RULER (left in RTL) ============ -->
+<aside class="ruler" id="ruler" aria-label="Page map">
+  <div class="ruler-track" id="rulerTrack"></div>
+  <div class="ruler-view" id="rulerView"></div>
+  <div class="ruler-names" id="rulerNames"></div>
+  <div class="ruler-head" id="rulerHead"><span class="odo mono" id="odo"></span></div>
+  <div class="ruler-hover mono" id="rulerHover"></div>
+</aside>
+
+<!-- ============ SECTION TITLE TRAIN ============ -->
+<nav class="train" id="train" aria-label="Sections"></nav>
+
+<!-- mobile timeline -->
+<div class="mtl" id="mtl" aria-hidden="true"><div class="mtl-clips" id="mtlClips"></div><span class="mtl-head" id="mtlHead"></span></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero"><span class="dot"></span>MO HOSSAM</a>
+  <nav class="nav" id="nav" aria-label="Links">
+    <a href="#reel"><span>Showreel</span></a>
+    <a href="#work"><span>Work</span></a>
+    <a href="#services"><span>Services</span></a>
+    <a href="#about"><span>About</span></a>
+    <a href="#clients"><span>Partners</span></a>
+  </nav>
+  <div class="top-end">
+    <span class="tc-mini mono"><i class="rec"></i><b id="tcMini">00:00:00:00</b></span>
+    <a class="lang-btn" href="../" lang="ar" hreflang="ar" aria-label="النسخة العربية">عربي</a>
+    <a class="btn btn-small mag" href="#contact">Contact me</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" data-train="MO HOSSAM" data-color="o">
+  <div class="vf" aria-hidden="true">
+    <span class="vf-c vf1"></span><span class="vf-c vf2"></span><span class="vf-c vf3"></span><span class="vf-c vf4"></span>
+    <span class="vf-tl mono"><i class="rec"></i>REC <b id="tcHero">00:00:00:00</b></span>
+    <span class="vf-tr mono">1080×1920 · 30P · H.264</span>
+    <span class="vf-bl mono">PR · AE · PS · AI ASSIST <b class="on">ON</b></span>
+    <span class="vf-br mono vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="vf-cross"></span>
+  </div>
+
+  <div class="outline-words" aria-hidden="true">
+    <span>PORTFOLIO</span><span>PORTFOLIO</span><span>PORTFOLIO</span>
+  </div>
+
+  <div class="hero-text">
+    <p class="kicker mono"><span class="decode">VIDEO EDITOR</span> <b>&amp;</b> <span class="decode">AI CREATOR</span></p>
+    <h1 class="hero-name" id="wordmark"><span class="w">Mohamed</span><span class="w">Hossam</span></h1>
+    <p class="hero-lead">I turn raw footage into video that <em class="mark">stops the scroll</em>, and use AI to get there faster and stronger.</p>
+
+    <div class="prompt mono" aria-label="Command line">
+      <span class="pr-sign" dir="ltr">AI&nbsp;~</span>
+      <span class="pr-text" id="promptText"></span><span class="caret"></span>
+      <span class="pr-status" id="promptStatus"></span>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn mag" href="#work"><span class="play-ico"></span>See my work</a>
+      <a class="btn btn-ghost mag" href="#contact">Start your project</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <canvas class="rings" id="rings" aria-hidden="true"></canvas>
+    <div class="orbit" id="orbit" aria-hidden="true"></div>
+    <figure class="scan" id="scan">
+      <img class="scan-raw" src="../assets/img/portrait.jpg" alt="Mohamed Hossam">
+      <img class="scan-ai" src="../assets/img/ai-portrait.jpg" alt="" aria-hidden="true">
+      <span class="scan-line"><i class="mono">AI</i><i class="mono">RAW</i></span>
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <figcaption class="mono"><span>MO_HOSSAM.RAW</span><span id="scanPct">50%</span></figcaption>
+    </figure>
+  </div>
+
+  <ul class="stats">
+    <li><b data-count="7">0</b><span>years in video editing and content creation</span></li>
+    <li><b data-count="4">0</b><span>years working with the Saudi market</span></li>
+    <li><b data-count="70">0</b><sup>+</sup><span>clients and brands along the way</span></li>
+  </ul>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Premiere Pro</span><i>✦</i><span>After Effects</span><i>✦</i><span>Photoshop</span><i>✦</i><span>CapCut</span><i>✦</i><span>AI Video</span><i>✦</i><span>AI Images</span><i>✦</i><span>AI Voice Over</span><i>✦</i><span>Storytelling</span><i>✦</i>
+    <span>Premiere Pro</span><i>✦</i><span>After Effects</span><i>✦</i><span>Photoshop</span><i>✦</i><span>CapCut</span><i>✦</i><span>AI Video</span><i>✦</i><span>AI Images</span><i>✦</i><span>AI Voice Over</span><i>✦</i><span>Storytelling</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ SHOWREEL ============ -->
+<section class="sec" id="reel" data-train="REEL" data-track="V1" data-color="o" data-en="SHOWREEL">
+  <div class="sec-head reveal">
+    <div>
+      <h2>The work speaks <em class="mark">for itself.</em></h2>
+      <p class="sec-sub">Start with the promo: all my work in 50 seconds. Then a full real estate film from Saudi Arabia.</p>
+    </div>
+    <span class="ghost-num mono" aria-hidden="true">01</span>
+  </div>
+
+    <div class="feature tall reveal">
+      <div class="feature-player tilt clip" data-src="../assets/video/promo-2026.mp4" data-title="M.Framovic — Promo">
+        <video src="../assets/video/promo-2026-preview.mp4" poster="../assets/video/promo-2026.jpg" preload="none" muted loop playsinline></video>
+        <button class="big-play" aria-label="Play video"><span></span></button>
+        <div class="hud mono"><span><i class="rec"></i>PROMO</span><span>9:16</span><span>00:50</span></div>
+        <div class="scrub" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="feature-info">
+        <p class="tag"><span class="geo">New</span> M.Framovic · Promo</p>
+        <h3>All my work in 50 seconds</h3>
+        <p>From shooting and directing to editing and colour. 3D scenes, a camera that moves on the beat, and real footage from the set and from client work.</p>
+        <ul class="mini mono"><li>Blender 3D</li><li>VFX</li><li>Color Grading</li></ul>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div class="feature-player tilt clip" data-orb data-src="../assets/video/re-la-vista.mp4" data-title="La Vista">
+        <video src="../assets/video/re-la-vista-preview.mp4" poster="../assets/video/re-la-vista.jpg" preload="none" muted loop playsinline></video>
+        <button class="big-play" aria-label="Play video"><span></span></button>
+        <div class="hud mono"><span><i class="rec"></i>CLIP 01</span><span>16:9</span><span>02:10</span></div>
+        <div class="scrub" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="feature-info">
+        <p class="tag"><span class="geo">KSA</span> Real estate · Project film</p>
+        <h3>La Vista</h3>
+        <p>A film for a mixed-use project: an animated map shows the location, then empty land turns into the full development in front of you.</p>
+        <ul class="mini mono"><li>Real Estate</li><li>Map Animation</li><li>Motion</li></ul>
+      </div>
+    </div>
+</section>
+
+<!-- ============ WORK (one .field per business field; the filter bar builds itself from them) ============ -->
+<section class="sec" id="work" data-train="WORK" data-track="V2" data-color="g" data-en="SELECTED WORK">
+  <div class="sec-head reveal">
+    <div>
+      <h2>Every field has <em class="mark">its own language.</em></h2>
+      <p class="sec-sub"><span class="for-mouse">Pick your field, hover any clip to preview it, and click to watch with sound. Most clips are in Arabic.</span><span class="for-touch">Pick your field and tap any clip to watch it with sound. Most clips are in Arabic.</span></p>
+    </div>
+    <span class="ghost-num mono" aria-hidden="true">02</span>
+  </div>
+
+  <div class="fields-bar" id="fieldsBar" role="group" aria-label="Filter by field"></div>
+
+  <div class="field" id="f-re" data-field="re">
+    <div class="field-head reveal"><h3>Real estate</h3><p>Projects, developers and agencies, Gulf work first.</p><span class="mono">REAL ESTATE</span></div>
+    <div class="feature reveal">
+      <div class="feature-player tilt clip" data-orb data-src="../assets/video/re-madaen.mp4" data-title="Madaen Real Estate">
+        <video src="../assets/video/re-madaen-preview.mp4" poster="../assets/video/re-madaen.jpg" preload="none" muted loop playsinline></video>
+        <button class="big-play" aria-label="Play video"><span></span></button>
+        <div class="hud mono"><span><i class="rec"></i>MADAEN</span><span>16:9</span><span>01:44</span></div>
+        <div class="scrub" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="feature-info">
+        <p class="tag"><span class="geo">KSA</span> Corporate film</p>
+        <h3>Madaen Real Estate</h3>
+        <p>A film for a real estate developer: from the blueprint and the signature to the buildings lit up at night.</p>
+        <ul class="mini mono"><li>Corporate Film</li><li>Real Estate</li></ul>
+      </div>
+    </div>
+    <div class="reels four">
+      <article class="reel wide reveal clip tilt" data-src="../assets/video/re-mohtawa.mp4" data-title="Mohtawa">
+        <div class="reel-media"><video src="../assets/video/re-mohtawa-preview.mp4" poster="../assets/video/re-mohtawa.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:44</span><span class="ratio mono">16:9</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">KSA</span> Real estate marketing ad</p><h3>Mohtawa</h3><p class="note">An ad for a real estate marketing agency that opens with a blunt hook about the investment nobody is buying.</p>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/re-dar-global.mp4" data-title="Dar Global × Itqan Estate">
+        <div class="reel-media"><video src="../assets/video/re-dar-global-preview.mp4" poster="../assets/video/re-dar-global.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:58</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">KSA</span> Project marketing</p><h3>Dar Global × Itqan Estate</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/re-locations.mp4" data-title="Locations — Vida Business Complex">
+        <div class="reel-media"><video src="../assets/video/re-locations-preview.mp4" poster="../assets/video/re-locations.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:01</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Real estate developer</p><h3>Locations — Vida Business Complex</h3>
+      </article>
+    </div>
+  </div>
+
+  <div class="field" id="f-eng" data-field="eng">
+    <div class="field-head reveal"><h3>Engineering</h3><p>Engineering consultancy, contracting and architectural design.</p><span class="mono">ENGINEERING</span></div>
+    <div class="reels four">
+      <article class="reel wide reveal clip tilt" data-src="../assets/video/eng-seco.mp4" data-title="SECO Engineering Consulting">
+        <div class="reel-media"><video src="../assets/video/eng-seco-preview.mp4" poster="../assets/video/eng-seco.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:08</span><span class="ratio mono">16:9</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">KSA</span> Company film</p><h3>SECO Engineering Consulting</h3><p class="note">A company film for a sustainable engineering consultancy, from the first idea and sketch to the building.</p>
+      </article>
+      <article class="reel reveal clip tilt" data-orb data-src="../assets/video/eng-gravity.mp4" data-title="Gravity Design">
+        <div class="reel-media"><video src="../assets/video/eng-gravity-preview.mp4" poster="../assets/video/eng-gravity.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:21</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">AI promo</p><h3>Gravity Design</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/eng-gravity-tour.mp4" data-title="Gravity Design — Building tour">
+        <div class="reel-media"><video src="../assets/video/eng-gravity-tour-preview.mp4" poster="../assets/video/eng-gravity-tour.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:53</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Project tour</p><h3>Gravity Design — Building tour</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-orb data-src="../assets/video/eng-akwam-villa.mp4" data-title="AKWAM — Villa tour">
+        <div class="reel-media"><video src="../assets/video/eng-akwam-villa-preview.mp4" poster="../assets/video/eng-akwam-villa.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:38</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Construction and finishing</p><h3>AKWAM — Villa tour</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/eng-t-square.mp4" data-title="T-Square — A home to live in or to photograph?">
+        <div class="reel-media"><video src="../assets/video/eng-t-square-preview.mp4" poster="../assets/video/eng-t-square.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:01</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Architecture content</p><h3>T-Square — A home to live in or to photograph?</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/eng-duplex.mp4" data-title="Opening a duplex without harming the building">
+        <div class="reel-media"><video src="../assets/video/eng-duplex-preview.mp4" poster="../assets/video/eng-duplex.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:24</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Structural explainer</p><h3>Opening a duplex without harming the building</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/eng-akwam-tips.mp4" data-title="AKWAM — Architecture tips">
+        <div class="reel-media"><video src="../assets/video/eng-akwam-tips-preview.mp4" poster="../assets/video/eng-akwam-tips.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:35</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Educational content</p><h3>AKWAM — Architecture tips</h3>
+      </article>
+    </div>
+  </div>
+
+  <div class="field" id="f-med" data-field="med">
+    <div class="field-head reveal"><h3>Medical</h3><p>Doctors and clinics, explained simply so patients feel at ease.</p><span class="mono">MEDICAL</span></div>
+    <div class="reels four">
+      <article class="reel reveal clip tilt" data-src="../assets/video/med-yasser.mp4" data-title="Dr. Yasser Abdel Rahim — Online consultation">
+        <div class="reel-media"><video src="../assets/video/med-yasser-preview.mp4" poster="../assets/video/med-yasser.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:49</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Clinic service</p><h3>Dr. Yasser Abdel Rahim — Online consultation</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-orb data-src="../assets/video/med-ahmed-labib.mp4" data-title="Dr. Ahmed Labib — Eyeglasses mistakes">
+        <div class="reel-media"><video src="../assets/video/med-ahmed-labib-preview.mp4" poster="../assets/video/med-ahmed-labib.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:06</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Before and after the edit</p><h3>Dr. Ahmed Labib — Eyeglasses mistakes</h3>
+      </article>
+      <aside class="cta-card reveal">
+        <h3>Do you run a clinic or medical center?</h3>
+        <p>Send me the raw footage and I'll turn the medical talk into a short video people understand and finish.</p>
+        <a class="btn" href="#contact">Contact me</a>
+      </aside>
+    </div>
+  </div>
+
+  <div class="field" id="f-star" data-field="star">
+    <div class="field-head reveal"><h3>Celebrities</h3><p>Marketing content with faces people know.</p><span class="mono">CELEBRITIES</span></div>
+    <div class="stars">
+      <article class="reel reveal clip tilt" data-orb data-src="../assets/video/stars-reel.mp4" data-title="My work with celebrities">
+        <div class="reel-media"><video src="../assets/video/stars-reel-preview.mp4" poster="../assets/video/stars-reel.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:50</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Compilation reel</p><h3>My work with celebrities</h3>
+      </article>
+      <ul class="star-names reveal">
+        <li>Captain Ahmed Shobair</li>
+        <li>Captain Ahmed Nagy</li>
+        <li>Tarek Sabry</li>
+        <li>Hossam Dagher</li>
+        <li>Lobna Wanas</li>
+        <li>Rana Raeis</li>
+        <li>Mayan Karam</li>
+        <li>Nouran Maged</li>
+        <li>Chef Hala</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="field" id="f-mkt" data-field="mkt">
+    <div class="field-head reveal"><h3>Marketing</h3><p>Ads for products, stores and services in the Gulf and Egypt.</p><span class="mono">MARKETING</span></div>
+    <div class="reels two">
+      <article class="reel wide reveal clip tilt" data-orb data-src="../assets/video/mkt-arab-tech.mp4" data-title="Arab Tech — Security cameras">
+        <div class="reel-media"><video src="../assets/video/mkt-arab-tech-preview.mp4" poster="../assets/video/mkt-arab-tech.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:18</span><span class="ratio mono">16:9</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">KSA</span> Product ad</p><h3>Arab Tech — Security cameras</h3>
+      </article>
+      <article class="reel wide reveal clip tilt" data-src="../assets/video/mkt-supply-world.mp4" data-title="Supply World">
+        <div class="reel-media"><video src="../assets/video/mkt-supply-world-preview.mp4" poster="../assets/video/mkt-supply-world.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:20</span><span class="ratio mono">16:9</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">KSA</span> Product ad</p><h3>Supply World</h3>
+      </article>
+    </div>
+    <div class="reels four">
+      <article class="reel reveal clip tilt" data-orb data-src="../assets/video/mkt-sila.mp4" data-title="Sila — Ramadan offers">
+        <div class="reel-media"><video src="../assets/video/mkt-sila-preview.mp4" poster="../assets/video/mkt-sila.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:34</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">KSA</span> Motion graphics</p><h3>Sila — Ramadan offers</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-hamasat.mp4" data-title="Hamasat Al Oud">
+        <div class="reel-media"><video src="../assets/video/mkt-hamasat-preview.mp4" poster="../assets/video/mkt-hamasat.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:54</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">UAE</span> Store reel</p><h3>Hamasat Al Oud</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-docup.mp4" data-title="DocUp — UAE">
+        <div class="reel-media"><video src="../assets/video/mkt-docup-preview.mp4" poster="../assets/video/mkt-docup.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:44</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag"><span class="geo">UAE</span> Services ad</p><h3>DocUp — UAE</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-eb-beauty.mp4" data-title="EB Beauty">
+        <div class="reel-media"><video src="../assets/video/mkt-eb-beauty-preview.mp4" poster="../assets/video/mkt-eb-beauty.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:00</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">AI ad</p><h3>EB Beauty</h3>
+      </article>
+    </div>
+    <p class="series reveal"><b>Sea Port</b> A reel series for a heavy truck spare parts company</p>
+    <div class="reels five">
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-seaport-1.mp4" data-title="How to choose brake pads">
+        <div class="reel-media"><video src="../assets/video/mkt-seaport-1-preview.mp4" poster="../assets/video/mkt-seaport-1.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:00</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Sea Port · 1</p><h3>How to choose brake pads</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-seaport-2.mp4" data-title="Spare parts you can trust">
+        <div class="reel-media"><video src="../assets/video/mkt-seaport-2-preview.mp4" poster="../assets/video/mkt-seaport-2.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:31</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Sea Port · 2</p><h3>Spare parts you can trust</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-seaport-3.mp4" data-title="The wrong part costs you more">
+        <div class="reel-media"><video src="../assets/video/mkt-seaport-3-preview.mp4" poster="../assets/video/mkt-seaport-3.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:47</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Sea Port · 3</p><h3>The wrong part costs you more</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-seaport-4.mp4" data-title="Your real partner in success">
+        <div class="reel-media"><video src="../assets/video/mkt-seaport-4-preview.mp4" poster="../assets/video/mkt-seaport-4.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:46</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Sea Port · 4</p><h3>Your real partner in success</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/mkt-seaport-5.mp4" data-title="From port to warehouse">
+        <div class="reel-media"><video src="../assets/video/mkt-seaport-5-preview.mp4" poster="../assets/video/mkt-seaport-5.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:37</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Sea Port · 5</p><h3>From port to warehouse</h3>
+      </article>
+    </div>
+  </div>
+
+  <div class="field" id="f-cr" data-field="cr">
+    <div class="field-head reveal"><h3>Films &amp; creative</h3><p>Documentary, sports and experiments in sound and rhythm.</p><span class="mono">CREATIVE</span></div>
+    <div class="feature reveal">
+      <div class="feature-player tilt clip" data-src="../assets/video/showreel-denshway-promo.mp4" data-title="The Denshawai Incident">
+        <video src="../assets/video/showreel-denshway-promo-preview.mp4" poster="../assets/video/showreel-denshway-promo.jpg" preload="none" muted loop playsinline></video>
+        <button class="big-play" aria-label="Play video"><span></span></button>
+        <div class="hud mono"><span><i class="rec"></i>DENSHWAY</span><span>16:9</span><span>00:29</span></div>
+        <div class="scrub" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="feature-info">
+        <p class="tag">Promo · Documentary</p>
+        <h3>The Denshawai Incident</h3>
+        <p>A promo for a short documentary about the Denshawai incident: cinematic pacing, sound effects and a story that grips from the first second.</p>
+        <ul class="mini mono"><li>Storytelling</li><li>Sound Design</li><li>Color</li></ul>
+      </div>
+    </div>
+    <div class="reels four">
+      <article class="reel wide reveal clip tilt" data-src="../assets/video/club-shobban.mp4" data-title="El Shobban Swimming Academy">
+        <div class="reel-media"><video src="../assets/video/club-shobban-preview.mp4" poster="../assets/video/club-shobban.jpg" preload="none" muted loop playsinline></video><span class="dur mono">02:24</span><span class="ratio mono">16:9</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Sports promo</p><h3>El Shobban Swimming Academy</h3><p class="note">A full day at the academy: training shots and interviews with coaches and champions.</p>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/photo-course.mp4" data-title="Cinematography course">
+        <div class="reel-media"><video src="../assets/video/photo-course-preview.mp4" poster="../assets/video/photo-course.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:35</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Behind the scenes</p><h3>Cinematography course</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-orb data-src="../assets/video/reel-fast-furious.mp4" data-title="Fast &amp; Furious">
+        <div class="reel-media"><video src="../assets/video/reel-fast-furious-preview.mp4" poster="../assets/video/reel-fast-furious.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:16</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Reel</p><h3>Fast &amp; Furious</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/reel-sfx-editing.mp4" data-title="SFX Editing">
+        <div class="reel-media"><video src="../assets/video/reel-sfx-editing-preview.mp4" poster="../assets/video/reel-sfx-editing.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:03</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Sound design</p><h3>SFX Editing</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/reel-framovic-5.mp4" data-title="M.Framovic — 01">
+        <div class="reel-media"><video src="../assets/video/reel-framovic-5-preview.mp4" poster="../assets/video/reel-framovic-5.jpg" preload="none" muted loop playsinline></video><span class="dur mono">01:13</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Reel</p><h3>M.Framovic — 01</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/reel-framovic-2.mp4" data-title="M.Framovic — 02">
+        <div class="reel-media"><video src="../assets/video/reel-framovic-2-preview.mp4" poster="../assets/video/reel-framovic-2.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:16</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Reel</p><h3>M.Framovic — 02</h3>
+      </article>
+      <article class="reel reveal clip tilt" data-src="../assets/video/reel-framovic-3.mp4" data-title="M.Framovic — 03">
+        <div class="reel-media"><video src="../assets/video/reel-framovic-3-preview.mp4" poster="../assets/video/reel-framovic-3.jpg" preload="none" muted loop playsinline></video><span class="dur mono">00:16</span><span class="ratio mono">9:16</span><div class="scrub"><i></i></div></div>
+        <p class="tag">Reel</p><h3>M.Framovic — 03</h3>
+      </article>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services" data-train="SERVICES" data-track="V3" data-color="o" data-en="WHAT I DO">
+  <div class="sec-head reveal">
+    <div>
+      <h2>What do I <em class="mark">actually do?</em></h2>
+      <p class="sec-sub">From raw footage to delivery: editing, sound, color and AI.</p>
+    </div>
+    <span class="ghost-num mono" aria-hidden="true">03</span>
+  </div>
+
+  <div class="services">
+    <article class="svc reveal tilt">
+      <div class="svc-top mono"><span>SERVICE</span><span>01</span></div>
+      <p class="svc-en mono">PODCAST VIDEO &amp; AUDIO</p>
+      <h3>Podcast editing</h3>
+      <p>Podcast episodes edited for social media and YouTube, with clean audio, engaging visuals and smooth storytelling.</p>
+      <ul>
+        <li>Multi-camera podcast editing</li>
+        <li>Audio cleaning and enhancement</li>
+        <li>Subtitles and captions</li>
+        <li>Short clips for Reels and TikTok</li>
+        <li>Intros, outros and show branding</li>
+      </ul>
+    </article>
+    <article class="svc reveal tilt">
+      <div class="svc-top mono"><span>SERVICE</span><span>02</span></div>
+      <p class="svc-en mono">REELS &amp; SHORT-FORM</p>
+      <h3>Reels &amp; short-form</h3>
+      <p>Fast-paced short videos designed to grab attention and increase engagement on Instagram, TikTok and YouTube Shorts.</p>
+      <ul>
+        <li>A strong hook in the first seconds</li>
+        <li>Sound effects and music sync</li>
+        <li>Viral-style storytelling</li>
+        <li>Dynamic captions and subtitles</li>
+        <li>Trend-based transitions</li>
+      </ul>
+    </article>
+    <article class="svc reveal tilt">
+      <div class="svc-top mono"><span>SERVICE</span><span>03</span></div>
+      <p class="svc-en mono">PROMO &amp; ADVERTISING</p>
+      <h3>Ads &amp; promos</h3>
+      <p>Promotional videos that help brands get their message across and increase conversions, with cinematic storytelling.</p>
+      <ul>
+        <li>Product promo videos</li>
+        <li>Social media ads</li>
+        <li>Brand storytelling videos</li>
+        <li>Motion graphics and text animation</li>
+        <li>Sound design and color grading</li>
+      </ul>
+      <p class="fit mono">FOR: BRANDS · STARTUPS · REAL ESTATE · ONLINE BUSINESSES</p>
+    </article>
+    <article class="svc svc-ai reveal tilt">
+      <div class="svc-top mono"><span>SERVICE</span><span>04</span></div>
+      <p class="svc-en mono">AI CONTENT CREATION</p>
+      <h3>AI content creation</h3>
+      <p>I use AI tools to raise video quality and speed up the work without lowering the standard.</p>
+      <ul>
+        <li>AI video and image generation</li>
+        <li>AI voice over</li>
+        <li>Visual assets and creative content</li>
+        <li>A faster workflow at the same standard</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about" data-train="ABOUT" data-track="V4" data-color="g" data-en="WHO I AM">
+  <div class="sec-head reveal">
+    <div>
+      <h2>Hello, I'm <em class="mark">Mohamed Hossam.</em></h2>
+      <p class="sec-sub">Video editor and AI creator in Cairo.</p>
+    </div>
+    <span class="ghost-num mono" aria-hidden="true">04</span>
+  </div>
+
+  <div class="about">
+    <div class="about-photo reveal">
+      <div class="ap-bar mono"><span>PORTRAIT</span><span>MO_HOSSAM_AI.PNG</span></div>
+      <img src="../assets/img/ai-portrait.jpg" alt="Mohamed Hossam">
+      <div class="ap-bar mono"><span>AI GENERATED</span><span class="on">● LIVE</span></div>
+    </div>
+
+    <div class="about-bio">
+      <p class="quote" id="quote">I don't just cut videos together. I'm your partner in getting your content to more people and to real results.</p>
+      <p class="reveal">I have <b>7 years</b> of experience in video editing and content creation, specialized in social media videos, ads, reels and YouTube content. I've spent <b>4 years working with the Saudi market</b> and know what it needs. My focus is always on engaging content that increases reach and conversions.</p>
+
+      <div class="exp reveal">
+        <div class="exp-item">
+          <span class="mono">A</span>
+          <div>
+            <h4>Video Editor</h4>
+            <p>Freelance and with agencies: social media videos, ads and promotional content, with engaging storytelling and modern editing techniques.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <span class="mono">B</span>
+          <div>
+            <h4>AI Content Creator</h4>
+            <p>AI tools that enhance video production, creative visual assets, and a faster workflow at the same quality.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools reveal">
+        <p class="eyebrow mono">TOOLKIT</p>
+        <ul>
+          <li><b>Pr</b>Premiere Pro</li>
+          <li><b>Ae</b>After Effects</li>
+          <li><b>Ps</b>Photoshop</li>
+          <li><b>Cc</b>CapCut</li>
+          <li class="ai"><b>AI</b>AI Video</li>
+          <li class="ai"><b>AI</b>AI Images</li>
+          <li class="ai"><b>AI</b>AI Voice Over</li>
+          <li><b>✦</b>Content Creation</li>
+          <li><b>✦</b>Storytelling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="sec" id="clients" data-train="PARTNERS" data-track="V5" data-color="o" data-en="SUCCESS PARTNERS">
+  <div class="sec-head reveal">
+    <div>
+      <h2>Partners <em class="mark">in success.</em></h2>
+      <p class="sec-sub">Some of the agencies and brands I've worked with in Egypt and Saudi Arabia.</p>
+    </div>
+    <span class="ghost-num mono" aria-hidden="true">05</span>
+  </div>
+
+  <div class="clients">
+    <div class="cgroup reveal tilt">
+      <h3><span class="mono">MAD MEN AGENCY</span> MMP</h3>
+      <ul>
+        <li>Nama Al-Sharif Law Firm <i>KSA</i></li>
+        <li>Farah Law Firm <i>KSA</i></li>
+        <li>Dr. Soha Ayad</li>
+        <li>Dr. Basma Sakr</li>
+        <li>Dr. Ahmed Abu Taleb</li>
+        <li>Women &amp; Hormones Podcast</li>
+        <li>Not My Problem Podcast</li>
+        <li>Not Just for Men Podcast</li>
+        <li>Eng. Ramy Nagah</li>
+      </ul>
+    </div>
+    <div class="cgroup reveal tilt">
+      <h3><span class="mono">MOHTAWA AGENCY</span> <i>KSA</i></h3>
+      <ul>
+        <li>Mohtawa</li>
+        <li>Itqan Estate</li>
+        <li>Itqan Contracting</li>
+        <li>Dar Al Arkan</li>
+        <li>Dar Global</li>
+        <li>Reportage Saudi Arabia</li>
+        <li>Supply World</li>
+        <li>SEO Power</li>
+        <li>Arab Tech</li>
+      </ul>
+    </div>
+    <div class="cgroup reveal tilt">
+      <h3><span class="mono">FREELANCE / AGENCIES</span></h3>
+      <ul>
+        <li>Ekhtisar Podcast</li>
+        <li>DocUp</li>
+        <li>T Square</li>
+        <li>Sila</li>
+        <li>WLOOM</li>
+        <li>Abu El Dahab</li>
+        <li>Dr. Ahmed Labib</li>
+        <li>AIMS</li>
+        <li>Hashem Trading Est.</li>
+        <li>BN Boutique</li>
+        <li>Neptune</li>
+        <li>Gravity</li>
+        <li>Shigar</li>
+        <li>Dar Al Hayah</li>
+        <li>Baraka</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact" data-train="CONTACT" data-track="A1" data-color="a" data-en="GET IN TOUCH">
+  <div class="outline-words small" aria-hidden="true"><span>THANK YOU</span></div>
+  <div class="contact-grid">
+    <div class="contact-text reveal">
+      <h2>Got an idea?<br><em class="mark">Let's make it.</em></h2>
+      <p>Tell me what you need. Your message comes straight to my WhatsApp.</p>
+      <ul class="contact-list">
+        <li><span class="mono">PHONE</span><a href="tel:+201069454698" dir="ltr">+20 106 945 4698</a></li>
+        <li><span class="mono">EMAIL</span><a href="mailto:mohamedhossam14493@gmail.com" dir="ltr">mohamedhossam14493@gmail.com</a></li>
+        <li><span class="mono">BASED</span><span>Cairo, Egypt</span></li>
+      </ul>
+    </div>
+
+    <form class="brief reveal" id="brief">
+      <div class="brief-head mono"><span><i class="rec"></i>EXPORT — PROJECT_BRIEF</span><span>H.264 · 4K</span></div>
+      <label>Your name<input name="name" required placeholder="Type your name"></label>
+      <label>What do you need?
+        <select name="service">
+          <option>Reels and short video editing</option>
+          <option>Ad or promo</option>
+          <option>Podcast editing</option>
+          <option>AI content</option>
+          <option>YouTube video</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Platform
+        <select name="platform">
+          <option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Snapchat</option><option>More than one platform</option>
+        </select>
+      </label>
+      <label>Quick details<textarea name="msg" rows="3" placeholder="Number of videos, deadline, any references…"></textarea></label>
+      <button class="btn render-btn" type="submit"><span class="rb-fill"></span><span class="rb-text">Send on WhatsApp</span></button>
+    </form>
+  </div>
+
+  <div class="credits" id="credits">
+    <p class="mono credits-head">END CREDITS</p>
+    <div class="credits-list">
+      <div><span>Editing</span><b>Mohamed Hossam</b></div>
+      <div><span>Motion graphics</span><b>Mohamed Hossam</b></div>
+      <div><span>Color grading</span><b>Mohamed Hossam</b></div>
+      <div><span>Sound design</span><b>Mohamed Hossam</b></div>
+      <div><span>AI</span><b>Mohamed Hossam</b></div>
+      <div><span>The next idea</span><b class="you">You</b></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot mono">
+  <span>© 2026 MOHAMED HOSSAMELDIN</span>
+  <span>VIDEO EDITOR &amp; AI CREATOR · CAIRO</span>
+  <a href="#hero">↑ Back to top</a>
+</footer>
+
+<!-- ============ LUT / GRADE ============ -->
+<div class="grade" id="grade">
+  <button class="music-btn" id="musicBtn" type="button"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="m-label"></span></button>
+  <button class="grade-btn mono" id="gradeBtn" aria-expanded="false"><span class="g-wheel"></span>LUT · <b id="gradeName">Original</b></button>
+  <div class="grade-panel" id="gradePanel" hidden>
+    <p class="mono">COLOR GRADE</p>
+    <button class="g-item" data-lut="none"><i style="--a:#ff6a1f;--b:#1a1a1a"></i>Original</button>
+    <button class="g-item" data-lut="teal"><i style="--a:#ff8a3d;--b:#14666b"></i>Teal &amp; Orange</button>
+    <button class="g-item" data-lut="noir"><i style="--a:#eee;--b:#111"></i>Noir</button>
+    <button class="g-item" data-lut="film"><i style="--a:#e8b36a;--b:#4a2c14"></i>Warm Film</button>
+    <button class="g-item" data-lut="bleach"><i style="--a:#cfd3cf;--b:#555"></i>Bleach Bypass</button>
+    <button class="g-item" data-lut="matrix"><i style="--a:#3dffa0;--b:#05170e"></i>AI Matrix</button>
+  </div>
+</div>
+<div class="wipe mono" id="wipe" aria-hidden="true"><span id="wipeName">LUT</span></div>
+
+<!-- J K L -->
+<div class="shuttle mono" id="shuttle" aria-hidden="true"></div>
+<div class="tip mono" id="tip" hidden>Try <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> to move through the site like Premiere <button id="tipClose" aria-label="Close">✕</button></div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">✕</button>
+  <div class="lb-frame"><video id="lbVideo" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline></video></div>
+  <p class="lb-title mono" id="lbTitle"></p>
+</div>
+
+<script data-goatcounter="https://mohossam93.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="../main.js?v=4"></script>
+</body>
+</html>
