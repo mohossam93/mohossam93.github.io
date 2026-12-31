@@ -473,7 +473,7 @@
   const closeLb = () => { lbVideo.pause(); lbVideo.removeAttribute('src'); lbVideo.load(); lb.hidden = true; document.body.style.overflow = ''; holdMusic(false); };
   clipEls.forEach(el => el.addEventListener('click', () => openLb(el.dataset.src, el.dataset.title)));
   // no "save video" menu, long-press or drag on the clips (a deterrent only: the watermark is the real protection)
-  ['contextmenu', 'dragstart'].forEach(t => document.addEventListener(t, e => { if (e.target.closest?.('.clip, .lightbox, .scan, .orbit')) e.preventDefault(); }));
+  ['contextmenu', 'dragstart'].forEach(t => document.addEventListener(t, e => { if (e.target.closest?.('.clip, .lightbox, .scan, .orbit, .steps')) e.preventDefault(); }));
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) closeLb(); });
 
   /* ---------- About quote lights up word by word, like subtitles ---------- */

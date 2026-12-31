@@ -476,6 +476,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(38px,4.6vw,72px);line
 .field-head h3{font-family:var(--disp);font-weight:800;font-size:clamp(26px,2.6vw,38px)}
 .field-head p{color:var(--muted);flex:1}
 .field-head span{font-size:11px;color:var(--orange);direction:ltr}
+.field .feature.tall + .reels{margin-top:64px}
 .field .feature + .reels,.field .reels + .reels{margin-top:40px}
 .reels.four{grid-template-columns:repeat(4,1fr)}
 .reels.two{grid-template-columns:repeat(2,1fr)}
@@ -583,3 +584,11 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(38px,4.6vw,72px);line
 
 /* ---------- no long-press "save" on phones ---------- */
 .clip,.clip video,.lightbox video,.scan,.scan img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* ---------- production steps under a feature (AutoCAD > Blender > final) ---------- */
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr}
+.steps img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px var(--line);-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+.steps span{display:block;margin-top:8px;font-size:11px;color:var(--muted)}
+.steps .bl img{box-shadow:0 0 0 2px var(--orange)}
+.steps .bl span{color:var(--orange)}
+@media (max-width:560px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
